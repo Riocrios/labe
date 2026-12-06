@@ -10,6 +10,7 @@ import {
   GitBranch,
   History,
   KeyRound,
+  Layers,
   Menu,
   Scale,
   Sigma,
@@ -22,6 +23,7 @@ import { CoordinateLabModule } from './components/CoordinateLabModule';
 import { DashboardModule, ModuleId } from './components/DashboardModule';
 import { DiscoveryEngineModule } from './components/DiscoveryEngineModule';
 import { FormulaExplorerModule } from './components/FormulaExplorerModule';
+import { Phase2LabModule } from './components/Phase2LabModule';
 import { PublicKeyModule } from './components/PublicKeyModule';
 import { ReportGeneratorModule } from './components/ReportGeneratorModule';
 import { ResearchHistoryModule } from './components/ResearchHistoryModule';
@@ -48,6 +50,7 @@ const MODULES: NavItem[] = [
   { id: 'formulas', label: 'Formula Explorer', icon: Sigma },
   { id: 'algorithms', label: 'Algorithm Laboratory', icon: FlaskConical },
   { id: 'discovery', label: 'Discovery Engine', icon: Cpu },
+  { id: 'phase2', label: 'Phase II Research Lab', icon: Layers },
   { id: 'benchmarks', label: 'Experimental Benchmarks', icon: Scale },
   { id: 'theorems', label: 'Theorem Registry', icon: BookOpen },
   { id: 'history', label: 'Research History', icon: History },
@@ -158,14 +161,6 @@ export default function App() {
             Address Lab
           </button>
           <button
-            onClick={() => navigate('visualizer')}
-            className={`hover:text-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              activeModule === 'visualizer' ? 'text-cyan-400 underline underline-offset-8' : ''
-            }`}
-          >
-            Curve Visualizer
-          </button>
-          <button
             onClick={() => navigate('algorithms')}
             className={`hover:text-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeModule === 'algorithms' ? 'text-cyan-400 underline underline-offset-8' : ''
@@ -180,6 +175,14 @@ export default function App() {
             }`}
           >
             Discovery Engine
+          </button>
+          <button
+            onClick={() => navigate('phase2')}
+            className={`hover:text-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeModule === 'phase2' ? 'text-cyan-400 underline underline-offset-8' : ''
+            }`}
+          >
+            Phase II Lab
           </button>
         </nav>
 
@@ -252,6 +255,9 @@ export default function App() {
           {activeModule === 'algorithms' && <AlgorithmLabModule />}
           {activeModule === 'discovery' && (
             <DiscoveryEngineModule records={records} onRecordCreated={persistRecord} />
+          )}
+          {activeModule === 'phase2' && (
+            <Phase2LabModule records={records} onRecordCreated={persistRecord} />
           )}
           {activeModule === 'benchmarks' && (
             <BenchmarkModule

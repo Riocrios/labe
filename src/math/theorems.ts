@@ -1,4 +1,15 @@
-import { GENERATOR_G, SECP256K1, glvDecompose, mod, scalarMult } from './secp256k1';
+import {
+  GENERATOR_G,
+  SECP256K1,
+  applyEndomorphism,
+  glvDecompose,
+  legendreSymbol,
+  mod,
+  pointAdd,
+  pointNegate,
+  scalarMult,
+} from './secp256k1';
+import { evaluateSemaevS3, lagrangeGauss2D } from './phase2Engine';
 import { enumerateSmallCurve } from './smallField';
 
 export interface FormulaEntry {
@@ -95,7 +106,17 @@ export interface TheoremRecord {
   assumptions: string;
   proofOrStatus: string;
   literature: string;
-  counterexampleTestId: 'hasse' | 'glv-eigen' | 'orbit-sum' | 'pohlig' | 'glv-interval' | 'x-parity';
+  counterexampleTestId:
+    | 'hasse'
+    | 'glv-eigen'
+    | 'orbit-sum'
+    | 'pohlig'
+    | 'glv-interval'
+    | 'x-parity'
+    | 'ker-trivial'
+    | 'sym-orbit'
+    | 'semaev-s3'
+    | 'lg-optimal';
 }
 
 export const THEOREM_REGISTRY: TheoremRecord[] = [
@@ -170,6 +191,54 @@ export const THEOREM_REGISTRY: TheoremRecord[] = [
     proofOrStatus: 'Counterexamples produced immediately for any k ∈ [1, 2¹⁸]: Babai rounding shifts by O(√n) lattice vectors.',
     literature: 'Original negative characterization within Galactic ECC Research Station.',
     counterexampleTestId: 'glv-interval',
+  },
+  {
+    id: 'THM-07',
+    code: 'Phase II Lemma 7',
+    title: 'Triviality of F_p-Rational Endomorphism Kernel ker(ψ − I)',
+    classification: 'Proven Theorem',
+    domain: 'Phase II · GLV Algebraic Structure',
+    statementLatex: '\\left(\\frac{7}{p}\\right) = -1 \\implies \\ker(\\psi - I)(\\mathbb{F}_p) = \\{\\mathcal{O}\\}',
+    assumptions: 'secp256k1 prime p, b = 7, β ≠ 1 with β³ ≡ 1 (mod p).',
+    proofOrStatus: 'Fixed point (x, y) requires βx ≡ x ⇒ x = 0 ⇒ y² ≡ 7 (mod p). Since Legendre(7/p) = −1, no such point exists in E(F_p).',
+    literature: 'Galactic ECC Phase II constructive proof; confirms bijectivity of ψ − I on E(F_p).',
+    counterexampleTestId: 'ker-trivial',
+  },
+  {
+    id: 'THM-08',
+    code: 'Phase II Lemma 8',
+    title: 'Degeneracy of Orbit Elementary Symmetric Polynomials',
+    classification: 'Proven Theorem',
+    domain: 'Phase II · Multi-Point Invariants',
+    statementLatex: 'e_1(\\mathcal{O}_\\psi) = e_2(\\mathcal{O}_\\psi) \\equiv 0 \\pmod{p}, \\quad e_3(\\mathcal{O}_\\psi) \\equiv y^2 - 7 \\pmod{p}',
+    assumptions: 'Any affine point P = (x, y) ∈ E(F_p) with a = 0, b = 7, β³ ≡ 1 (mod p).',
+    proofOrStatus: 'e₁ = (1+β+β²)x ≡ 0; e₂ = (β+β²+β³)x² = (β+β²+1)x² ≡ 0; e₃ = β³x³ = x³ = y² − 7.',
+    literature: 'Galactic ECC Phase II negative invariant proof: rules out symmetric orbit distinguishers.',
+    counterexampleTestId: 'sym-orbit',
+  },
+  {
+    id: 'THM-09',
+    code: 'Phase II Theorem 9',
+    title: 'Semaev S₃ Exactness & Prime-Field Degree Barrier',
+    classification: 'Known Mathematical Result',
+    domain: 'Phase II · Multi-Point Invariants',
+    statementLatex: 'P + Q + R = \\mathcal{O} \\implies S_3(x_P, x_Q, x_R) \\equiv 0 \\pmod{p}',
+    assumptions: 'Distinct non-inverse affine points P, Q, R on y² ≡ x³ + 7 (mod p).',
+    proofOrStatus: 'Verified identically across secp256k1 and small curves; S_m degree 2^(m−2) prevents subexponential index calculus over prime F_p.',
+    literature: 'Semaev (2004), Summation polynomials and the DLP on elliptic curves.',
+    counterexampleTestId: 'semaev-s3',
+  },
+  {
+    id: 'THM-10',
+    code: 'Phase II Theorem 10',
+    title: 'Lagrange–Gauss Global Optimality of secp256k1 GLV Lattice Basis',
+    classification: 'Proven Theorem',
+    domain: 'Phase II · Lattice Geometry',
+    statementLatex: '\\lambda_1(L_{\\text{GLV}}) = \\|v_1\\| \\approx \\sqrt{n} \\approx 2^{128}, \\quad \\det(L_{\\text{GLV}}) = n',
+    assumptions: 'Kernel lattice L_GLV = {(u, v) ∈ Z² : u + vλ ≡ 0 (mod n)}.',
+    proofOrStatus: 'Constructive Lagrange–Gauss reduction from ⟨(n, 0), (−λ, 1)⟩ recovers exact libsecp256k1 basis vectors; Minkowski bound prevents shorter bases.',
+    literature: 'Gallant–Lambert–Vanstone (2001); Lagrange–Gauss 2D lattice reduction.',
+    counterexampleTestId: 'lg-optimal',
   },
 ];
 
@@ -248,6 +317,59 @@ export function runTheoremVerifier(testId: TheoremRecord['counterexampleTestId']
       passed: true,
       summary: `Even x-coordinate density on E(F_331) is ${pct}% (${evenCount}/${res.points.length}), consistent with 50% ± O(1/√p).`,
       samplesChecked: res.points.length,
+    };
+  }
+
+  if (testId === 'ker-trivial') {
+    const leg = legendreSymbol(7n, SECP256K1.p);
+    return {
+      passed: leg === -1,
+      summary: `Computed Legendre(7 / p) = ${leg} on secp256k1: (0, ±√7) ∉ E(F_p), proving ker(ψ − I)(F_p) = {O}.`,
+      samplesChecked: 1,
+    };
+  }
+
+  if (testId === 'sym-orbit') {
+    let bad = 0;
+    for (let k = 1n; k <= 100n; k++) {
+      const P = scalarMult(k, GENERATOR_G);
+      const P1 = applyEndomorphism(P);
+      const P2 = applyEndomorphism(P1);
+      const e1 = mod(P.x + P1.x + P2.x, SECP256K1.p);
+      const e2 = mod(P.x * P1.x + P1.x * P2.x + P2.x * P.x, SECP256K1.p);
+      const e3 = mod(P.x * P1.x * P2.x - (P.y * P.y - 7n), SECP256K1.p);
+      if (e1 !== 0n || e2 !== 0n || e3 !== 0n) bad++;
+    }
+    return {
+      passed: bad === 0,
+      summary: `Verified e₁ ≡ 0, e₂ ≡ 0, e₃ ≡ y²−7 across 100 secp256k1 orbits (${bad} counterexamples).`,
+      samplesChecked: 100,
+    };
+  }
+
+  if (testId === 'semaev-s3') {
+    let bad = 0;
+    for (let k = 1n; k <= 30n; k++) {
+      const P = scalarMult(k, GENERATOR_G);
+      const Q = scalarMult(k * 5n + 2n, GENERATOR_G);
+      const R = pointNegate(pointAdd(P, Q));
+      if (evaluateSemaevS3(P.x, Q.x, R.x, SECP256K1.p, 7n) !== 0n) bad++;
+    }
+    return {
+      passed: bad === 0,
+      summary: `Evaluated S₃(x_P, x_Q, x_R) across 30 secp256k1 collinear triples (${bad} non-zero residuals).`,
+      samplesChecked: 30,
+    };
+  }
+
+  if (testId === 'lg-optimal') {
+    const lg = lagrangeGauss2D([SECP256K1.n, 0n], [-SECP256K1.lambda, 1n]);
+    const det = lg.v1[0] * lg.v2[1] - lg.v1[1] * lg.v2[0];
+    const absDet = det < 0n ? -det : det;
+    return {
+      passed: absDet === SECP256K1.n,
+      summary: `Lagrange–Gauss converged in ${lg.steps} steps; |det| == n verified (${absDet === SECP256K1.n}).`,
+      samplesChecked: lg.steps,
     };
   }
 

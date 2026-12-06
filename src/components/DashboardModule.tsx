@@ -12,6 +12,7 @@ export type ModuleId =
   | 'formulas'
   | 'algorithms'
   | 'discovery'
+  | 'phase2'
   | 'benchmarks'
   | 'theorems'
   | 'history'
@@ -63,10 +64,10 @@ export function DashboardModule({
               {isCycling ? 'Running Research Cycle...' : 'Run Discovery Cycle'}
             </button>
             <button
-              onClick={() => onNavigate('algorithms')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border border-slate-700 text-slate-200 hover:border-slate-500 hover:bg-slate-800/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => onNavigate('phase2')}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border border-cyan-500/50 text-cyan-300 hover:border-cyan-400 hover:bg-cyan-500/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Open Algorithm Lab
+              Phase II Research Lab
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

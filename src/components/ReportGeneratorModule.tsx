@@ -29,8 +29,9 @@ export function ReportGeneratorModule({
       '- **GLV Endomorphism Speedup:** Confirmed up to $\\sqrt{6} \\approx 2.45\\times$ constant-factor reduction via 6-fold equivalence classes $\\{\\pm P, \\pm\\psi(P), \\pm\\psi^2(P)\\}$, preserving $O(\\sqrt{n})$ asymptotic scaling.',
       '- **Falsified Hypotheses Preserved:** Naive x-coordinate parity / Legendre predictors and GLV Babai contraction on small bounded intervals ($k \\ll \\sqrt{n}$) were rigorously falsified.',
       '- **Conditional / Side-Channel Regimes:** Confirmed $O(\\sqrt{b-a})$ bounded interval recovery via Pollard Kangaroo and polynomial-time private key recovery via LLL lattice reduction when ECDSA nonces leak leading zero MSBs.',
+      '- **Phase II GLV & Lattice Geometry:** Proved $\\ker(\\psi - I)(\\mathbb{F}_p) = \\{\\mathcal{O}\\}$ via $(7/p) = -1$, verified Lagrange–Gauss global optimality ($\\|v_1\\|, \\|v_2\\| \\approx 2^{128}$, $\\det = n$), proved orbit symmetric polynomials $e_1, e_2 \\equiv 0$, $e_3 \\equiv y^2 - 7$ collapse without new entropy, and verified Semaev $S_3 \\equiv 0$ alongside $O(2^B)$ 2D Bounded-GLV leakage recovery and Galbraith–Ruprai centered 3-kangaroo symmetry.',
       '',
-      '## 2. Validated & Falsified Research Records',
+      '## 2. Validated & Falsified Research Records (Phase I & Phase II)',
     ];
 
     for (const r of records) {

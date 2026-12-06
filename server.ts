@@ -16,6 +16,14 @@ import { analyzeBitcoinInput, buildControlledBitcoinVectors } from './src/math/b
 import { ResearchRecord, executeHypothesisExperiment } from './src/math/discoveryEngine';
 import { LINUX_INSTALL_SH } from './src/math/nativeBundle';
 import {
+  PHASE2_HYPOTHESES,
+  analyzeGLVAlgebraicStructure,
+  analyzeMultiPointInvariants,
+  executePhase2Hypothesis,
+  solveBounded2DGLV,
+  solveCenteredSymmetricKangaroo,
+} from './src/math/phase2Engine';
+import {
   GENERATOR_G,
   SECP256K1,
   applyEndomorphism,
@@ -60,8 +68,9 @@ function ensureStore(): PersistentStore {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(STORE_PATH)) {
-    // Seed initial baseline records by executing real verifiable experiments once
+    // Seed initial baseline records by executing real verifiable Phase I & Phase II experiments once
     const initialRecords = [
+      ...PHASE2_HYPOTHESES.map((h) => executePhase2Hypothesis(h.code)),
       executeHypothesisExperiment('H-001'),
       executeHypothesisExperiment('H-002'),
       executeHypothesisExperiment('H-004'),
@@ -73,7 +82,14 @@ function ensureStore(): PersistentStore {
   }
   try {
     const raw = fs.readFileSync(STORE_PATH, 'utf-8');
-    return JSON.parse(raw) as PersistentStore;
+    const parsed = JSON.parse(raw) as PersistentStore;
+    const hasPhase2 = parsed.records.some((r) => r.hypothesisCode.startsWith('H-P2-'));
+    if (!hasPhase2) {
+      const p2Records = PHASE2_HYPOTHESES.map((h) => executePhase2Hypothesis(h.code));
+      parsed.records = [...p2Records, ...parsed.records].slice(0, 100);
+      fs.writeFileSync(STORE_PATH, JSON.stringify(parsed, null, 2), 'utf-8');
+    }
+    return parsed;
   } catch {
     return { records: [], benchmarkRuns: [] };
   }
@@ -267,6 +283,37 @@ app.post('/api/run-test-suite', (_req, res) => {
     const res = solveECDSANonceBiasLLL(sigs, Q);
     if (!res.verified || res.recoveredK !== d) throw new Error('LLL failed to recover key');
     return `Recovered full 256-bit secp256k1 scalar via 22×22 LLL in ${res.elapsedMs.toFixed(1)} ms`;
+  });
+
+  runTest('Phase II: GLV ker(ψ − I) = {O} & Lagrange–Gauss Optimality', () => {
+    const glv = analyzeGLVAlgebraicStructure();
+    if (glv.legendre7ModP !== -1 || !glv.minimalPolyVerified || !glv.reducedBasis.detEqualsN || !glv.reducedBasis.matchesLibsecp256k1) {
+      throw new Error('Phase II GLV algebraic invariant check failed');
+    }
+    return `(7/p)=−1, Φ₃ verified, Lagrange–Gauss matched libsecp256k1 in ${glv.reducedBasis.steps} steps`;
+  });
+
+  runTest('Phase II: Orbit Symmetric Polynomials & Semaev S₃ ≡ 0', () => {
+    const inv = analyzeMultiPointInvariants(19n, 73n);
+    if (!inv.allIdentitiesExact) throw new Error('Multi-point invariant residual non-zero');
+    return 'e₁ ≡ 0, e₂ ≡ 0, e₃ ≡ y²−7, and Semaev S₃ ≡ 0 (mod p) verified';
+  });
+
+  runTest('Phase II: Centered 3-Kangaroo Symmetry (±k secp256k1)', () => {
+    const kSigned = -54321n;
+    const kMod = mod(kSigned, SECP256K1.n);
+    const Q = scalarMult(kMod, GENERATOR_G);
+    const res = solveCenteredSymmetricKangaroo(Q, 1n << 17n, 120000);
+    if (!res.verified || res.recoveredK !== kMod) throw new Error('Symmetric Kangaroo failed');
+    return `Recovered signed scalar −54321 in ${res.operations} ops (${res.elapsedMs.toFixed(1)} ms)`;
+  });
+
+  runTest('Phase II: 2D Bounded-GLV Partial Leakage Recovery', () => {
+    const targetK = mod(275n + -191n * SECP256K1.lambda, SECP256K1.n);
+    const Q = scalarMult(targetK, GENERATOR_G);
+    const res = solveBounded2DGLV(Q, 9);
+    if (!res.verified || res.recoveredK !== targetK) throw new Error('2D Bounded-GLV failed');
+    return `Recovered full 256-bit scalar (275, −191) in ${res.operations} ops (${res.elapsedMs.toFixed(1)} ms)`;
   });
 
   res.json({

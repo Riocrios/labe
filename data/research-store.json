@@ -1,0 +1,1041 @@
+{
+  "records": [
+    {
+      "id": "P2-1796564191846-H-P2-01",
+      "hypothesisCode": "H-P2-01",
+      "title": "Triviality of F_p-Rational Fixed-Point Kernel ker(ψ − I)",
+      "domain": "GLV Algebraic Structure · Galois Cohomology",
+      "assumptions": "secp256k1 prime p, curve b = 7, endomorphism ψ(x, y) = (βx, y).",
+      "formulationLatex": "\\left(\\frac{7}{p}\\right) = -1 \\implies \\ker(\\psi - I)(\\mathbb{F}_p) = \\{\\mathcal{O}\\}",
+      "classification": "Proven Theorem",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-P2-01: Triviality of F_p-Rational Fixed-Point Kernel ker(ψ − I)"
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Derived symbolic relation in GLV Algebraic Structure · Galois Cohomology."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "secp256k1 prime p, curve b = 7, endomorphism ψ(x, y) = (βx, y)."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "On E(F_163), Legendre(7/163)=-1; fixed points of ψ in E(F_163): 0."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "secp256k1 Legendre(7/p) = -1; 0 rational 3-torsion fixed points."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Algebraic proof: ψ(x, y) = (x, y) requires x = 0 ⇒ y² ≡ 7 (mod p), impossible when (7/p) = −1."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Explains why GLV decomposes E(F_p) cleanly without rational kernel degeneracy; preserves O(√n)."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "Verified 1+β+β²≡0 (mod p), 1+λ+λ²≡0 (mod n), and (7/p)=−1."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic vectors and full residual audit recorded."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Proven Lemma: secp256k1 ψ − I has trivial F_p-rational kernel {O}."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "secp256k1 (7 / p)",
+          "value": "-1"
+        },
+        {
+          "label": "Rational ker(ψ − I)",
+          "value": "{O} (Trivial)"
+        },
+        {
+          "label": "1 + β + β² mod p",
+          "value": "0"
+        },
+        {
+          "label": "1 + λ + λ² mod n",
+          "value": "0"
+        }
+      ],
+      "conclusion": "Proven Lemma: Legendre(7/p) = −1 on secp256k1 guarantees that ψ − I has trivial F_p-rational kernel.",
+      "literatureComparison": "Consistent with CM endomorphism ring Z[ω] acting irreducibly on prime-order E(F_p).",
+      "timestamp": "2026-12-06T13:36:31.846Z",
+      "elapsedMs": 3.8211920000003374
+    },
+    {
+      "id": "P2-1796564191849-H-P2-02",
+      "hypothesisCode": "H-P2-02",
+      "title": "Degeneracy of Orbit Elementary Symmetric Polynomials e₁, e₂, e₃",
+      "domain": "Multi-Point Invariant Discovery · Symmetric Algebra",
+      "assumptions": "Any point P ∈ E(F_p) with p ≡ 1 (mod 3), a = 0, b = 7.",
+      "formulationLatex": "e_1(\\mathcal{O}_\\psi) \\equiv 0,\\; e_2(\\mathcal{O}_\\psi) \\equiv 0,\\; e_3(\\mathcal{O}_\\psi) \\equiv y^2 - 7 \\pmod{p}",
+      "classification": "Proven Theorem",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-P2-02: Degeneracy of Orbit Elementary Symmetric Polynomials e₁, e₂, e₃"
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Derived symbolic relation in Multi-Point Invariant Discovery · Symmetric Algebra."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "Any point P ∈ E(F_p) with p ≡ 1 (mod 3), a = 0, b = 7."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "Tested all 566 points on E(F_613): 0 violations of (e₁, e₂, e₃) identities."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "Tested 120 secp256k1 orbits: 0 violations."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "O(1) algebraic reduction: e₁ = e₂ = 0 and e₃ = x³ = y² − 7 carries zero information beyond the affine point itself."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Rules out symmetric orbit-polynomial distinguishers; any ECDLP solver using orbit invariants reduces to standard GLV equivalence."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "Zero counterexamples across 686 total affine points; algebraic proof complete."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic vectors and full residual audit recorded."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Proven Negative Characterization: orbit symmetric polynomials collapse identically and yield no scalar shortcut."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "E(F_613) Points Tested",
+          "value": "566"
+        },
+        {
+          "label": "secp256k1 Orbits Tested",
+          "value": "120"
+        },
+        {
+          "label": "e₁, e₂ Non-Zero Count",
+          "value": "0"
+        },
+        {
+          "label": "e₃ − (y²−7) Residual",
+          "value": "0 (Identical)"
+        }
+      ],
+      "conclusion": "Proven Lemma: all elementary symmetric polynomials of the ψ-orbit degenerate to {0, 0, y² − 7}.",
+      "literatureComparison": "Extends cyclotomic Φ₃(β) = 0 reduction to higher-degree symmetric orbit invariants.",
+      "timestamp": "2026-12-06T13:36:31.849Z",
+      "elapsedMs": 76.43314299999929
+    },
+    {
+      "id": "P2-1796564191926-H-P2-03",
+      "hypothesisCode": "H-P2-03",
+      "title": "Semaev S₃ Collinearity Residual vs Factor-Base Degree Explosion",
+      "domain": "Multi-Point Invariants · Index Calculus Barriers",
+      "assumptions": "P, Q ∈ E(F_p) with P ≠ ±Q, R = −(P + Q).",
+      "formulationLatex": "S_3(x_P, x_Q, x_R) \\equiv 0 \\pmod{p}, \\quad \\deg(S_m) = 2^{m-2}",
+      "classification": "Known Mathematical Result",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-P2-03: Semaev S₃ Collinearity Residual vs Factor-Base Degree Explosion"
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Derived symbolic relation in Multi-Point Invariants · Index Calculus Barriers."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "P, Q ∈ E(F_p) with P ≠ ±Q, R = −(P + Q)."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "Verified S₃(x_P, x_Q, x_{P+Q}) ≡ 0 (mod 277) for 25/25 triples."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "Verified S₃ ≡ 0 (mod p) across 30/30 secp256k1 point triples."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "S_m has degree 2^(m−2) in each variable; Groebner basis / resultant elimination over prime F_p scales exponentially."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Over prime fields F_p (unlike F_{p^n} Weil-descent), Semaev summation polynomials are strictly slower than O(√n) Pollard Rho."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "Independent verification confirmed 100% S₃ residual vanishing."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic vectors and full residual audit recorded."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Confirmed multi-point group law invariant; cannot beat O(√n) on prime-field secp256k1."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "E(F_277) Triples Verified",
+          "value": "25/25"
+        },
+        {
+          "label": "secp256k1 Triples Verified",
+          "value": "30/30"
+        },
+        {
+          "label": "S₃ Residual",
+          "value": "0 (Exact)"
+        },
+        {
+          "label": "S_m Degree Scaling",
+          "value": "2^(m−2) Barrier"
+        }
+      ],
+      "conclusion": "Verified Semaev S₃ algebraic dependency; exponential degree growth blocks subexponential index calculus over prime F_p.",
+      "literatureComparison": "Matches Semaev (2004) and Gaudry (2009) summation-polynomial complexity barrier over prime fields.",
+      "timestamp": "2026-12-06T13:36:31.926Z",
+      "elapsedMs": 12.483361999999943
+    },
+    {
+      "id": "P2-1796564191938-H-P2-04",
+      "hypothesisCode": "H-P2-04",
+      "title": "Centered 3-Kangaroo Negation Symmetry vs Standard Bounded Kangaroo",
+      "domain": "Bounded Discrete Logarithms · Equivalence Classes",
+      "assumptions": "Target scalar lies in centered symmetric interval [−2¹⁷, +2¹⁷] on secp256k1.",
+      "formulationLatex": "E[\\text{ops}_{\\text{3-Kangaroo Sym}}] \\approx 1.71\\sqrt{W} < 2\\sqrt{W}",
+      "classification": "Verified Algorithmic Improvement",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-P2-04: Centered 3-Kangaroo Negation Symmetry vs Standard Bounded Kangaroo"
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Derived symbolic relation in Bounded Discrete Logarithms · Equivalence Classes."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "Target scalar lies in centered symmetric interval [−2¹⁷, +2¹⁷] on secp256k1."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "Negation map P ↔ −P preserves centered interval [−W/2, +W/2] while ψ-map scatters outside it."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "Solved 6 centered secp256k1 scalars in [−2¹⁷, +2¹⁷]: mean 1109.7 ops vs un-symmetrized Kangaroo mean 2594.3 ops (2.34× speedup)."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Achieves constant-factor ~1.71√W (Galbraith–Ruprai bound); asymptotic scaling remains O(√W)."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Outperforms un-symmetrized bounded Kangaroo on centered intervals; does NOT assist general 256-bit ECDLP."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "All 6 recovered signed scalars verified via k_cand·G = Q_target."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic vectors and full residual audit recorded."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Verified constant-factor optimization via 3-kangaroo ±Q symmetry on centered bounded secp256k1 intervals."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Interval Width W",
+          "value": "2¹⁸ (Centered)"
+        },
+        {
+          "label": "Mean 3-Kangaroo Ops",
+          "value": "1109.7"
+        },
+        {
+          "label": "Measured Std Kangaroo",
+          "value": "2594.3"
+        },
+        {
+          "label": "Empirical Constant Gain",
+          "value": "2.34×"
+        }
+      ],
+      "conclusion": "Verified 2.34× constant-factor gain (Galbraith–Ruprai ~1.71√W) on centered bounded secp256k1 intervals.",
+      "literatureComparison": "Reproduces Galbraith & Ruprai (PKC 2010) 3-kangaroo equivalence-class method under ±k symmetry.",
+      "timestamp": "2026-12-06T13:36:31.938Z",
+      "elapsedMs": 1656.4836229999992
+    },
+    {
+      "id": "P2-1796564193595-H-P2-05",
+      "hypothesisCode": "H-P2-05",
+      "title": "2D Partial-GLV Meet-in-the-Middle under Dual-Component Leakage",
+      "domain": "Lattice Geometry · Side-Channel GLV Models",
+      "assumptions": "Leaked upper bits guarantee |k₁| < 2⁹, |k₂| < 2⁹ in k ≡ k₁ + k₂λ (mod n).",
+      "formulationLatex": "T_{\\text{2D-GLV}}(B) = O(2^B) \\ll O(2^{2B})",
+      "classification": "Verified Algorithmic Improvement",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-P2-05: 2D Partial-GLV Meet-in-the-Middle under Dual-Component Leakage"
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Derived symbolic relation in Lattice Geometry · Side-Channel GLV Models."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "Leaked upper bits guarantee |k₁| < 2⁹, |k₂| < 2⁹ in k ≡ k₁ + k₂λ (mod n)."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "2D split lattice table maps O(2^2B) search to O(2^B) under dual-component bound."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "Recovered full 256-bit secp256k1 k (split 319, -204) in 920 ops (73.0 ms)."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "O(2^B) time & space ONLY when side-channel/implementation leaks upper bits of both k₁ and k₂."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Exponentially faster than 1D search over k itself (since k = k₁ + k₂λ mod n is full 256-bit pseudorandom!)."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "Verified recovered k satisfies k·G = Q_target exactly."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic vectors and full residual audit recorded."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Demonstrated conditional 2D GLV vulnerability: even full-width 256-bit k collapses if GLV half-scalars are leaked/bounded."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Target k Bit-Length",
+          "value": "256 bits"
+        },
+        {
+          "label": "Recovered (k₁, k₂)",
+          "value": "319, -204"
+        },
+        {
+          "label": "Meet-in-Middle Ops",
+          "value": "920"
+        },
+        {
+          "label": "Runtime",
+          "value": "73.0 ms"
+        }
+      ],
+      "conclusion": "Verified 2D GLV meet-in-the-middle recovery of a 256-bit scalar whose GLV components were bounded to 9 bits.",
+      "literatureComparison": "Highlights importance of constant-time blinding on both k₁ and k₂ inside libsecp256k1 GLV scalar multiplication.",
+      "timestamp": "2026-12-06T13:36:33.595Z",
+      "elapsedMs": 76.75649000000158
+    },
+    {
+      "id": "P2-1796564193672-H-P2-06",
+      "hypothesisCode": "H-P2-06",
+      "title": "Lagrange–Gauss Uniqueness of secp256k1 GLV Short Basis",
+      "domain": "Lattice Geometry · Quadratic Forms",
+      "assumptions": "GLV kernel lattice L = ⟨(n, 0), (−λ, 1)⟩ over Z².",
+      "formulationLatex": "\\det(L_{\\text{GLV}}) = n,\\quad \\|v_1\\|, \\|v_2\\| \\approx \\sqrt{n}",
+      "classification": "Proven Theorem",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-P2-06: Lagrange–Gauss Uniqueness of secp256k1 GLV Short Basis"
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Derived symbolic relation in Lattice Geometry · Quadratic Forms."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "GLV kernel lattice L = ⟨(n, 0), (−λ, 1)⟩ over Z²."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "Lagrange-Gauss reduction yields shortest possible 2D basis in Euclidean norm."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "Independent Lagrange-Gauss reduction converged in 49 steps; matched libsecp256k1 constants exactly."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Guaranteed Minkowski-optimal 2D basis: ||v₁||, ||v₂|| ≈ 128 bits, det = n."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Proves no hidden 2D GLV lattice basis can reduce scalar decomposition norms below ~√n."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "Verified |v₁ × v₂| = n and exact match with SEC/libsecp256k1 constants."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic vectors and full residual audit recorded."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Proven Theorem: secp256k1 GLV basis is globally norm-optimal; no shorter 2D endomorphism lattice exists."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "LG Convergence Steps",
+          "value": "49"
+        },
+        {
+          "label": "Basis Norms (bits)",
+          "value": "128b · 129b"
+        },
+        {
+          "label": "Determinant == n",
+          "value": "Exact"
+        },
+        {
+          "label": "libsecp256k1 Match",
+          "value": "100% Identical"
+        }
+      ],
+      "conclusion": "Independently derived and proved global optimality of the secp256k1 GLV short lattice basis.",
+      "literatureComparison": "Reproduces Gallant–Lambert–Vanstone (2001) basis via constructive Lagrange–Gauss proof.",
+      "timestamp": "2026-12-06T13:36:33.672Z",
+      "elapsedMs": 0.5985289999989618
+    },
+    {
+      "id": "REC-1796563506357-H-001",
+      "hypothesisCode": "H-001",
+      "title": "X-Coordinate Parity & Legendre Mutual Information Test",
+      "domain": "Finite-Field Statistical Pseudorandomness · E(F_p)",
+      "assumptions": "Complete cyclic subgroup of j=0 curve y² ≡ x³ + 7 (mod p) with prime p = 331; no side-channel leakage.",
+      "formulationLatex": "I\\big(x(kG) \\bmod 2;\\; k \\bmod 2\\big) \\stackrel{?}{>} 0",
+      "classification": "Failed Research Hypothesis",
+      "status": "falsified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-001 over Finite-Field Statistical Pseudorandomness · E(F_p)."
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Symbolic identity derived for H-001."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "Complete cyclic subgroup of j=0 curve y² ≡ x³ + 7 (mod p) with prime p = 331; no side-channel leakage."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": false,
+          "summary": "Evaluated all 181 non-identity points of ⟨G⟩ on E(F_331). χ² = 2.4492 (critical 3.841 at α=0.05)."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": false,
+          "summary": "Sampled 200 secp256k1 multiples: P(x even | k even) = 47.0% (indistinguishable from 50%)."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Statistical test cannot reduce O(√n) search below generic birthday bound."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Generic BSGS/Rho outperforms parity-guessing completely (0% deterministic advantage)."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": false,
+          "summary": "Verified χ²=2.4492 < 3.841 and Legendre split 48/39; null hypothesis stands."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic seed & explicit test vectors logged."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Falsified hypothesis documented: x-coordinate LSB and Legendre symbol leak zero usable bias on k mod 2."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Subgroup Order (F_331)",
+          "value": "182"
+        },
+        {
+          "label": "Pearson χ² (df=1)",
+          "value": "2.4492"
+        },
+        {
+          "label": "Legendre(+1) k Even/Odd",
+          "value": "48 / 39"
+        },
+        {
+          "label": "secp256k1 P(x₀=0|k₀=0)",
+          "value": "47.0%"
+        }
+      ],
+      "conclusion": "Hypothesis falsified: elliptic-curve point addition rapidly mixes affine coordinate parity across F_p.",
+      "failureReason": "χ² statistic remains well below significance threshold; finite-field group law destroys LSB linearity of k.",
+      "literatureComparison": "Consistent with Boneh–Shparlinski and Generic Group Model pseudorandomness of EC coordinates.",
+      "timestamp": "2026-12-06T13:25:06.356Z",
+      "elapsedMs": 16.899999998509884
+    },
+    {
+      "id": "REC-1796563329018-H-001",
+      "hypothesisCode": "H-001",
+      "title": "X-Coordinate Parity & Legendre Mutual Information Test",
+      "domain": "Finite-Field Statistical Pseudorandomness · E(F_p)",
+      "assumptions": "Complete cyclic subgroup of j=0 curve y² ≡ x³ + 7 (mod p) with prime p = 331; no side-channel leakage.",
+      "formulationLatex": "I\\big(x(kG) \\bmod 2;\\; k \\bmod 2\\big) \\stackrel{?}{>} 0",
+      "classification": "Failed Research Hypothesis",
+      "status": "falsified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-001 over Finite-Field Statistical Pseudorandomness · E(F_p)."
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Symbolic identity derived for H-001."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "Complete cyclic subgroup of j=0 curve y² ≡ x³ + 7 (mod p) with prime p = 331; no side-channel leakage."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": false,
+          "summary": "Evaluated all 181 non-identity points of ⟨G⟩ on E(F_331). χ² = 2.4492 (critical 3.841 at α=0.05)."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": false,
+          "summary": "Sampled 200 secp256k1 multiples: P(x even | k even) = 47.0% (indistinguishable from 50%)."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Statistical test cannot reduce O(√n) search below generic birthday bound."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Generic BSGS/Rho outperforms parity-guessing completely (0% deterministic advantage)."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": false,
+          "summary": "Verified χ²=2.4492 < 3.841 and Legendre split 48/39; null hypothesis stands."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic seed & explicit test vectors logged."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Falsified hypothesis documented: x-coordinate LSB and Legendre symbol leak zero usable bias on k mod 2."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Subgroup Order (F_331)",
+          "value": "182"
+        },
+        {
+          "label": "Pearson χ² (df=1)",
+          "value": "2.4492"
+        },
+        {
+          "label": "Legendre(+1) k Even/Odd",
+          "value": "48 / 39"
+        },
+        {
+          "label": "secp256k1 P(x₀=0|k₀=0)",
+          "value": "47.0%"
+        }
+      ],
+      "conclusion": "Hypothesis falsified: elliptic-curve point addition rapidly mixes affine coordinate parity across F_p.",
+      "failureReason": "χ² statistic remains well below significance threshold; finite-field group law destroys LSB linearity of k.",
+      "literatureComparison": "Consistent with Boneh–Shparlinski and Generic Group Model pseudorandomness of EC coordinates.",
+      "timestamp": "2026-12-06T13:22:09.018Z",
+      "elapsedMs": 51.036088000000746
+    },
+    {
+      "id": "REC-1796563329069-H-002",
+      "hypothesisCode": "H-002",
+      "title": "GLV 6-Fold Equivalence-Class Orbit Compression in Pollard Rho",
+      "domain": "Group Endomorphism Acceleration · j=0 Curves",
+      "assumptions": "a = 0 and p ≡ 1 (mod 3), guaranteeing β³ ≡ 1 (mod p) and λ² + λ + 1 ≡ 0 (mod n).",
+      "formulationLatex": "E[\\text{ops}_{\\text{GLV-Rho}}] \\approx \\frac{1}{\\sqrt{6}} E[\\text{ops}_{\\text{Rho}}] \\in O(\\sqrt{n})",
+      "classification": "Known Mathematical Result",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-002 over Group Endomorphism Acceleration · j=0 Curves."
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Symbolic identity derived for H-002."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "a = 0 and p ≡ 1 (mod 3), guaranteeing β³ ≡ 1 (mod p) and λ² + λ + 1 ≡ 0 (mod n)."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "Across 6 trials on cyclic E(F_1069) (ord=1057): Standard Rho avg 107.0 ops vs GLV-Rho avg 24.7 ops (4.34× ratio)."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "Verified ψ(kG) = (βx mod p, y) = (λk mod n)G on secp256k1 test vector."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Reduces search set by 6-fold orbit equivalence (theoretical √6 ≈ 2.45×); asymptotic complexity remains O(√n)."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Standard Rho avg 107.0 ops vs GLV-Rho avg 24.7 ops."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "All 6 recovered scalars satisfied k_cand·G = Q_target exactly."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic seed & explicit test vectors logged."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Confirmed known constant-factor optimization; does not break O(√n) exponential barrier."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Test Field / Order",
+          "value": "F_1069 / ord=1057"
+        },
+        {
+          "label": "Mean Rho Ops",
+          "value": "107.0"
+        },
+        {
+          "label": "Mean GLV-Rho Ops",
+          "value": "24.7"
+        },
+        {
+          "label": "Empirical Ratio",
+          "value": "4.34×"
+        }
+      ],
+      "conclusion": "Verified constant-factor acceleration via GLV endomorphism equivalence classes; asymptotic complexity remains O(√n).",
+      "literatureComparison": "Matches Gallant–Lambert–Vanstone (2001) and Wiener–Zuccherato equivalence-class Pollard Rho.",
+      "timestamp": "2026-12-06T13:22:09.069Z",
+      "elapsedMs": 28.902500000000146
+    },
+    {
+      "id": "REC-1796563329098-H-004",
+      "hypothesisCode": "H-004",
+      "title": "Pohlig-Hellman Smoothness Collapse vs Prime-Order Rigidity",
+      "domain": "Subgroup Decomposition · Group Theory",
+      "assumptions": "Compare smooth-order curve E(F_199) against secp256k1 prime order n.",
+      "formulationLatex": "T_{\\text{PH}}(n) = O\\!\\left(\\sum_i e_i (\\log n + \\sqrt{q_i})\\right)",
+      "classification": "Proven Theorem",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-004 over Subgroup Decomposition · Group Theory."
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Symbolic identity derived for H-004."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "Compare smooth-order curve E(F_199) against secp256k1 prime order n."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "E(F_199) generator order 63 solved by Pohlig-Hellman in 7 ops vs BSGS 12 ops."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "secp256k1 order n is a 256-bit prime (largest prime factor = n), so Pohlig-Hellman reduces to full O(√n) ≈ 2¹²⁸."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Complexity collapses to O(√q_max) where q_max is the largest prime factor of n."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Order factorization n = 3^2 · 7; solved 2 prime-power subgroup(s). Outperforms monolithic BSGS whenever order is smooth."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "Verified k_cand·G = Q_target (k=37)."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic seed & explicit test vectors logged."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Structural theorem demonstrated: prime group order completely neutralizes Pohlig-Hellman."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Small Curve Order",
+          "value": "63"
+        },
+        {
+          "label": "Pohlig-Hellman Ops",
+          "value": "7"
+        },
+        {
+          "label": "Monolithic BSGS Ops",
+          "value": "12"
+        },
+        {
+          "label": "secp256k1 Largest Factor",
+          "value": "256-bit Prime n"
+        }
+      ],
+      "conclusion": "Confirmed Pohlig-Hellman efficiency on smooth orders and secp256k1 immunity via prime order n.",
+      "literatureComparison": "Pohlig–Hellman (1978); validates prime-order cofactor-1 design of secp256k1.",
+      "timestamp": "2026-12-06T13:22:09.098Z",
+      "elapsedMs": 3.245997999998508
+    },
+    {
+      "id": "REC-1796563329101-H-006",
+      "hypothesisCode": "H-006",
+      "title": "Trace Sum Invariance of Endomorphism X-Orbits",
+      "domain": "Algebraic Number Theory · Field Invariants",
+      "assumptions": "a = 0, p ≡ 1 (mod 3), β ≠ 1, β³ ≡ 1 (mod p); evaluate S(P) = x(P) + x(ψ(P)) + x(ψ²(P)).",
+      "formulationLatex": "S(P) = (1 + \\beta + \\beta^2)\\, x(P) \\equiv 0 \\pmod{p}",
+      "classification": "Proven Theorem",
+      "status": "verified",
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Mathematical formulation",
+          "passed": true,
+          "summary": "Formulated H-006 over Algebraic Number Theory · Field Invariants."
+        },
+        {
+          "stage": 2,
+          "name": "Symbolic derivation",
+          "passed": true,
+          "summary": "Symbolic identity derived for H-006."
+        },
+        {
+          "stage": 3,
+          "name": "Formal assumptions",
+          "passed": true,
+          "summary": "a = 0, p ≡ 1 (mod 3), β ≠ 1, β³ ≡ 1 (mod p); evaluate S(P) = x(P) + x(ψ(P)) + x(ψ²(P))."
+        },
+        {
+          "stage": 4,
+          "name": "Small-field experimentation",
+          "passed": true,
+          "summary": "Tested all 566 affine points on E(F_613): 0 non-zero orbit sums."
+        },
+        {
+          "stage": 5,
+          "name": "Controlled secp256k1 test vectors",
+          "passed": true,
+          "summary": "Tested 100 secp256k1 points: 0 non-zero orbit sums; S(P) ≡ 0 (mod p) universally."
+        },
+        {
+          "stage": 6,
+          "name": "Complexity analysis",
+          "passed": true,
+          "summary": "Constant-time algebraic identity: β ≠ 1 and β³ ≡ 1 (mod p) implies 1 + β + β² ≡ 0."
+        },
+        {
+          "stage": 7,
+          "name": "Comparison with established algorithms",
+          "passed": true,
+          "summary": "Serves as an exact zero-cost algebraic sanity invariant, but carries zero distinguishing entropy across scalars k."
+        },
+        {
+          "stage": 8,
+          "name": "Independent verification",
+          "passed": true,
+          "summary": "Zero counterexamples across 666 points."
+        },
+        {
+          "stage": 9,
+          "name": "Reproducibility assessment",
+          "passed": true,
+          "summary": "Deterministic seed & explicit test vectors logged."
+        },
+        {
+          "stage": 10,
+          "name": "Scientific publication report",
+          "passed": true,
+          "summary": "Proven algebraic lemma: orbit trace sum vanishes identically for all points."
+        }
+      ],
+      "metrics": [
+        {
+          "label": "Points Exhausted (F_613)",
+          "value": "566"
+        },
+        {
+          "label": "secp256k1 Points Tested",
+          "value": "100"
+        },
+        {
+          "label": "Counterexamples Found",
+          "value": "0"
+        },
+        {
+          "label": "1 + β + β² (mod p)",
+          "value": "0 (Exact)"
+        }
+      ],
+      "conclusion": "Proven Lemma: the x-coordinate orbit trace vanishes identically for every affine point P ∈ E(F_p).",
+      "literatureComparison": "Direct consequence of cyclotomic polynomial Φ₃(β) = β² + β + 1 ≡ 0 (mod p).",
+      "timestamp": "2026-12-06T13:22:09.101Z",
+      "elapsedMs": 18.397045000001526
+    }
+  ],
+  "benchmarkRuns": []
+}
