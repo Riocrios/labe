@@ -1,0 +1,6 @@
+{
+  "name": "Galactic ECC Research Station",
+  "description": "Autonomous mathematical discovery and computational number theory laboratory for secp256k1 elliptic curve discrete logarithms.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
